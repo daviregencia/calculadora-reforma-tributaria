@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reforma tributária no aluguel: simule quanto você vai pagar | Regência Imóveis</title>
+<meta name="description" content="Simulador gratuito da Regência Imóveis (São Francisco do Sul/SC): veja se o seu aluguel passa a pagar IBS e CBS com a reforma tributária e quanto isso pode custar de 2026 a 2033.">
+<link rel="icon" href="img/favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vermelho:#c8000a; --vermelho-esc:#a10008; --vermelho-claro:#fdecec;
+    --grafite:#333a44; --texto:#3d3d3d; --suave:#6a6e76; --linha:#e4e6ea;
+    --fundo:#f6f7f9; --branco:#fff; --verde:#1f8a4c; --verde-claro:#e8f6ee;
+    --amarelo-claro:#fff6e0; --amarelo:#8a5a00;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Red Hat Display","Open Sans",system-ui,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.5;font-size:16px}
+  a{color:var(--vermelho)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header.topo{background:var(--branco);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:5}
+  header.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px}
+  header.topo img{height:54px;width:auto;display:block}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;padding:12px 18px;min-height:46px}
+  .btn-zap{background:var(--verde);color:#fff}
+  .btn-zap:hover{background:#18703d}
+  .btn-sm{padding:8px 14px;min-height:40px;font-size:.92rem}
+  .btn svg{width:20px;height:20px;flex:none}
+
+  .hero{background:var(--grafite);color:#fff;padding:44px 0 92px}
+  .hero .selo{display:inline-block;background:var(--vermelho);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+  .hero h1{font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.15;margin:14px 0 12px;font-weight:900;max-width:780px}
+  .hero p{margin:0;max-width:720px;color:#d9dce1;font-size:1.05rem}
+
+  main{margin-top:-64px}
+  .card{background:var(--branco);border-radius:16px;box-shadow:0 6px 24px rgba(30,35,45,.08);padding:24px}
+  .grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
+  h2{color:var(--grafite);font-size:1.35rem;line-height:1.25;margin:0 0 6px;font-weight:900}
+  h3{color:var(--grafite);font-size:1.05rem;margin:0 0 8px}
+  .sub{color:var(--suave);margin:0 0 18px;font-size:.95rem}
+
+  fieldset{min-width:0;border:1px solid var(--linha);border-radius:12px;padding:14px 14px 4px;margin:0 0 14px}
+  legend{font-weight:700;color:var(--grafite);padding:0 6px}
+  .linha2{display:grid;grid-template-columns:110px 1fr;gap:12px}
+  label{display:block;font-size:.88rem;font-weight:500;color:var(--grafite);margin-bottom:4px}
+  input[type=text],input[type=number]{width:100%;font:inherit;font-size:1.05rem;padding:11px 12px;border:1.5px solid #cfd3d9;border-radius:10px;background:#fff;color:var(--texto)}
+  input:focus{outline:none;border-color:var(--vermelho);box-shadow:0 0 0 3px rgba(200,0,10,.15)}
+  .campo{margin-bottom:12px}
+  .dica{font-size:.8rem;color:var(--suave);margin:4px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:1.5px solid #cfd3d9;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;color:var(--grafite);min-height:40px}
+  .chip[aria-pressed=true]{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+  .total-anual{background:var(--fundo);border-radius:10px;padding:10px 12px;font-size:.92rem;margin-top:4px}
+  .total-anual b{color:var(--grafite)}
+
+  .status{border-radius:12px;padding:14px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start}
+  .status .ico{font-size:1.4rem;line-height:1}
+  .status b{display:block;font-size:1.05rem;margin-bottom:2px}
+  .status.livre{background:var(--verde-claro);color:#145c33}
+  .status.paga{background:var(--vermelho-claro);color:#7a0006}
+  .status.atencao{background:var(--amarelo-claro);color:var(--amarelo)}
+  .status p{margin:0;font-size:.93rem}
+
+  .numeros{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:18px}
+  .num{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .num{border:1px solid var(--linha);border-radius:12px;padding:12px}
+  .num .rot{font-size:.78rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+  .num .val{font-size:1.3rem;font-weight:900;color:var(--grafite);line-height:1.2;margin-top:4px;white-space:nowrap}
+  .num .det{font-size:.8rem;color:var(--suave)}
+  .num.destaque{border-color:var(--vermelho);background:var(--vermelho-claro)}
+  .num.destaque .val{color:var(--vermelho-esc)}
+
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--linha);vertical-align:middle}
+  th{font-size:.78rem;color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  .barra{height:8px;background:var(--fundo);border-radius:4px;overflow:hidden;min-width:40px}
+  .barra span{display:block;height:100%;background:var(--vermelho);border-radius:4px}
+  td.col-barra{width:28%}
+  .ano-obs{font-size:.75rem;color:var(--suave);display:block}
+
+  details.conta{margin-top:14px;border:1px solid var(--linha);border-radius:12px;padding:10px 14px}
+  details.conta summary{cursor:pointer;font-weight:700;color:var(--grafite)}
+  details.conta ol{padding-left:20px;margin:10px 0 4px;font-size:.92rem}
+  .cta-res{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .cta-res p{margin:0;font-size:.9rem;color:var(--suave);flex:1 1 220px}
+
+  section.bloco{margin-top:20px}
+  .ajuda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+  .ajuda div{border-top:3px solid var(--vermelho);background:var(--fundo);border-radius:0 0 12px 12px;padding:14px}
+  .ajuda h3{font-size:1rem}
+  .ajuda p{margin:0;font-size:.92rem}
+  .faixa-cta{background:var(--grafite);color:#fff;border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:20px}
+  .faixa-cta h2{color:#fff;margin:0}
+  .faixa-cta p{margin:4px 0 0;color:#d9dce1}
+
+  .regras li{margin-bottom:8px}
+  .regras{padding-left:20px;margin:8px 0 0}
+  .duvidas li{margin-bottom:8px}
+  .fontes{font-size:.88rem;padding-left:20px}
+  .fontes li{margin-bottom:6px}
+  footer{color:var(--suave);font-size:.85rem;padding:28px 0 90px;text-align:center}
+  footer p{margin:4px 0}
+  .zap-flutuante{position:fixed;right:16px;bottom:16px;z-index:9;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  @media (max-width:860px){
+    .grade{grid-template-columns:minmax(0,1fr)}
+    .ajuda{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 14px}
+    .card{padding:18px 16px}
+    header.topo img{height:44px}
+    th,td{padding:8px 4px}
+    table{font-size:.86rem}
+    .topo .btn-sm span{display:none}
+    .numeros{grid-template-columns:1fr}
+    .num .val{font-size:1.2rem}
+    .ajuda{grid-template-columns:1fr}
+    td.col-barra,th.col-barra,.col-pct{display:none}
+    .linha2{grid-template-columns:90px 1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="https://www.regenciaimoveis.com.br" aria-label="Site da Regência Imóveis"><img src="img/logo.png" alt="Regência Imóveis" width="289" height="140"></a>
+    <a class="btn btn-zap btn-sm js-zap" href="https://wa.me/554734441452" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+      <span>Falar no WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="selo">Simulador gratuito · Reforma tributária</span>
+    <h1>Seu aluguel vai pagar IBS e CBS? Faça a conta em 1 minuto.</h1>
+    <p>A Lei Complementar 214/2025 criou dois novos tributos que, para alguns proprietários pessoa física, passam a incidir sobre o aluguel. Informe seus imóveis alugados e veja se você entra na regra e quanto pode pagar de 2026 até 2033.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grade">
+    <!-- FORMULÁRIO -->
+    <form class="card" id="form" autocomplete="off" onsubmit="return false">
+      <h2>Seus imóveis alugados</h2>
+      <p class="sub">Para proprietário pessoa física. Use o aluguel mensal, sem condomínio e sem IPTU (eles não entram na conta).</p>
+
+      <fieldset>
+        <legend>Residenciais</legend>
+        <div class="linha2">
+          <div class="campo">
+            <label for="qRes">Quantos</label>
+            <input type="number" id="qRes" min="0" step="1" inputmode="numeric" value="0">
+          </div>
+          <div class="campo">
+            <label for="vRes">Soma dos aluguéis por mês</label>
+            <input type="text" id="vRes" inputmode="numeric" placeholder="R$ 0,00">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Comerciais (lojas, salas, galpões)</legend>
+        <div class="linha2">
+          <div class="campo">
+            <label for="qCom">Quantos</label>
+            <input type="number" id="qCom" min="0" step="1" inputmode="numeric" value="0">
+          </div>
+          <div class="campo">
+            <label for="vCom">Soma dos aluguéis por mês</label>
+            <input type="text" id="vCom" inputmode="numeric" placeholder="R$ 0,00">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="total-anual" id="totalAnual">Receita de aluguel por ano: <b>R$ 0,00</b> · <b>0</b> imóveis</div>
+
+      <div class="campo" style="margin-top:16px">
+        <label id="rotCenario">Alíquota cheia de IBS + CBS em 2033 (cenário)</label>
+        <div class="chips" role="group" aria-labelledby="rotCenario">
+          <button type="button" class="chip" data-aliq="26.5" aria-pressed="false">26,5%</button>
+          <button type="button" class="chip" data-aliq="28" aria-pressed="true">28%</button>
+          <button type="button" class="chip" data-aliq="30" aria-pressed="false">30%</button>
+        </div>
+        <p class="dica">Ninguém sabe ainda o número final. 26,5% é a meta da lei; as estimativas oficiais têm ficado acima disso. Veja "Pontos em aberto" mais abaixo.</p>
+      </div>
+    </form>
+
+    <!-- RESULTADO -->
+    <section class="card" id="resultado" aria-live="polite">
+      <h2>Resultado da simulação</h2>
+      <p class="sub" id="resSub">Preencha os dados ao lado. O resultado aparece na hora.</p>
+
+      <div class="status livre" id="status">
+        <div class="ico" aria-hidden="true">✓</div>
+        <div><b id="stTit">Comece informando seus imóveis</b><p id="stTxt">A conta considera as regras da LC 214/2025 para pessoa física.</p></div>
+      </div>
+
+      <div class="numeros">
+        <div class="num">
+          <div><div class="rot">Hoje (até 2026)</div><div class="det">IBS/CBS por ano</div></div>
+          <div class="val" id="nHoje">R$ 0,00</div>
+        </div>
+        <div class="num">
+          <div><div class="rot">Em 2027</div><div class="det" id="d2027">por ano</div></div>
+          <div class="val" id="n2027">R$ 0,00</div>
+        </div>
+        <div class="num destaque">
+          <div><div class="rot">A partir de 2033</div><div class="det" id="d2033">por ano</div></div>
+          <div class="val" id="n2033">R$ 0,00</div>
+        </div>
+      </div>
+
+      <h3>Ano a ano, na transição</h3>
+      <table>
+        <thead><tr><th>Ano</th><th class="r col-pct">% da receita</th><th class="col-barra"><span class="so-leitor">Gráfico</span></th><th class="r">Por ano</th><th class="r">Por mês</th></tr></thead>
+        <tbody id="tabela"></tbody>
+      </table>
+
+      <details class="conta">
+        <summary>Como a conta foi feita</summary>
+        <ol id="memoria"></ol>
+      </details>
+
+      <div class="cta-res">
+        <p>Quer revisar o seu caso com a nossa equipe? Mandamos a simulação junto, é só tocar no botão.</p>
+        <a class="btn btn-zap js-zap" id="zapResultado" href="https://wa.me/554734441452" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+          Conversar no WhatsApp
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- COMO FUNCIONA -->
+  <section class="card bloco">
+    <h2>O que muda para quem aluga imóvel</h2>
+    <ul class="regras">
+      <li><b>Quem paga:</b> a pessoa física só passa a recolher IBS e CBS sobre aluguel se, no ano anterior, recebeu <b>mais de R$ 240 mil</b> em aluguéis <b>e</b> alugou <b>mais de 3 imóveis</b> diferentes. Quem fica abaixo de qualquer um dos dois limites continua sem esses tributos. (art. 251, § 1º, I)</li>
+      <li><b>No mesmo ano:</b> se a receita do ano passar de <b>R$ 288 mil</b> (20% acima do limite), a cobrança começa já naquele ano, sem esperar o ano seguinte. (art. 251, § 2º, II)</li>
+      <li><b>Limites corrigidos:</b> os R$ 240 mil e o redutor de R$ 600 são corrigidos todo mês pelo IPCA desde janeiro de 2025. O simulador usa os valores da lei, sem correção. (arts. 251, § 5º, e 260, parágrafo único)</li>
+      <li><b>Desconto de 70%:</b> no aluguel, as alíquotas de IBS e CBS são <b>30% da alíquota cheia</b>. Com alíquota cheia de 28%, por exemplo, o aluguel paga 8,4%. (art. 261, parágrafo único)</li>
+      <li><b>Redutor social no residencial:</b> em cada imóvel residencial, <b>R$ 600 por mês</b> saem da base antes de aplicar a alíquota. Imóvel comercial não tem esse redutor. (art. 260, com a redação da LC 227/2026)</li>
+      <li><b>Fora da conta:</b> condomínio, IPTU e outros tributos sobre o imóvel não entram na base. (art. 255, § 2º)</li>
+      <li><b>Temporada:</b> locação residencial de até 90 dias seguidos segue as regras de hotelaria e não é coberta por este simulador, mas a receita dela soma para os limites. (art. 253)</li>
+      <li><b>Imposto de Renda:</b> não muda com esta parte da reforma. O IR sobre aluguel continua sendo pago como hoje, à parte do que aparece aqui.</li>
+    </ul>
+
+    <h3 style="margin-top:18px">Cronograma usado no simulador</h3>
+    <table>
+      <thead><tr><th>Ano</th><th>O que acontece</th></tr></thead>
+      <tbody>
+        <tr><td>2026</td><td>Ano de teste (CBS 0,9% e IBS 0,1%). Quem cumpre as obrigações acessórias fica dispensado de recolher. No simulador: R$ 0. (arts. 343, 346 e 348, § 1º)</td></tr>
+        <tr><td>2027–2028</td><td>CBS passa a valer de verdade (alíquota de referência menos 0,1 ponto) e o IBS entra com 0,1%. Para 2027, o TCU calculou a CBS de referência em 11,3%; o Senado ainda precisa fixar. (art. 347)</td></tr>
+        <tr><td>2029–2032</td><td>O IBS sobe aos poucos (cerca de 10%, 20%, 30% e 40% da alíquota final) enquanto ICMS e ISS diminuem. (Emenda Constitucional 132/2023)</td></tr>
+        <tr><td>2033 em diante</td><td>Alíquota cheia de IBS + CBS, com o desconto de 70% para aluguel.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card bloco" id="aberto">
+    <h2>Pontos em aberto (leia antes de decidir)</h2>
+    <ul class="duvidas regras">
+      <li><b>A alíquota final ainda não existe.</b> A lei mira 26,5% de IBS + CBS somados e manda o governo propor ajustes se a estimativa passar disso (art. 475, § 11). A CBS de 2027 já foi calculada pelo TCU em 11,3%, número que está sendo questionado no Senado. O IBS final ainda não tem valor oficial. Por isso o simulador mostra cenários de 26,5%, 28% e 30%.</li>
+      <li><b>Divisão entre CBS e IBS de 2029 a 2032:</b> o simulador mantém a CBS em 11,3% e considera o IBS como a diferença até a alíquota escolhida, subindo 10% ao ano. É uma aproximação: os números de cada ano serão definidos por resolução do Senado.</li>
+      <li><b>O que é "imóvel distinto"</b> ainda depende de regulamento (art. 251, § 6º). Unidades na mesma matrícula ou no mesmo terreno podem ser contadas de forma diferente.</li>
+      <li><b>Regra dos R$ 288 mil com até 3 imóveis:</b> o texto do art. 251, § 2º, não deixa claro se a cobrança no mesmo ano também exige mais de 3 imóveis. Quando isso acontece, o simulador avisa e recomenda uma análise.</li>
+      <li><b>Redutor de R$ 600:</b> é por imóvel e não pode deixar a base negativa. O simulador aplica o redutor sobre a soma dos aluguéis residenciais, o que é exato quando cada imóvel tem aluguel de R$ 600 ou mais.</li>
+      <li><b>Contratos antigos:</b> contratos com prazo determinado assinados até 16/01/2025 podem optar por pagar 3,65% sobre a receita (residenciais até o fim do contrato ou 31/12/2028, o que vier primeiro), sem o redutor social. Essa opção não está no simulador. (art. 487)</li>
+    </ul>
+  </section>
+
+  <section class="card bloco">
+    <h2>Como a Regência pode ajudar</h2>
+    <p class="sub" style="margin-bottom:0">Há mais de 30 anos cuidando de imóveis em São Francisco do Sul e região.</p>
+    <div class="ajuda">
+      <div><h3>Contratos e recibos em ordem</h3><p>Separamos aluguel, condomínio e IPTU em cada cobrança, que é exatamente o que a nova base de cálculo exige.</p></div>
+      <div><h3>Controle da receita</h3><p>Com a administração na Regência você acompanha mês a mês quanto recebe e fica sabendo antes de chegar perto dos limites.</p></div>
+      <div><h3>Revisão da carteira</h3><p>Olhamos seus imóveis e contratos para entender se você entra na regra e a partir de quando.</p></div>
+      <div><h3>Conversa com o seu contador</h3><p>Entregamos os números organizados para o seu contador decidir o melhor caminho para você.</p></div>
+    </div>
+  </section>
+
+  <div class="faixa-cta">
+    <div>
+      <h2>Fale com a Regência Imóveis</h2>
+      <p>(47) 3444-1452 · São Francisco do Sul/SC</p>
+    </div>
+    <a class="btn btn-zap js-zap" href="https://wa.me/554734441452" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+
+  <section class="card bloco">
+    <h2>Fontes</h2>
+    <p class="sub">Regras conferidas em 24/11/2026.</p>
+    <ol class="fontes">
+      <li>Lei Complementar nº 214, de 16/01/2025, texto atualizado com a Lei Complementar nº 227, de 13/01/2026: arts. 251, 253, 255, 260, 261, 343, 346, 347, 348, 475 e 487. <a href="https://www2.camara.leg.br/legin/fed/leicom/2025/leicomplementar-214-16-janeiro-2025-796905-normaatualizada-pl.html" target="_blank" rel="noopener">Câmara dos Deputados (norma atualizada)</a> · <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">Planalto</a></li>
+      <li>TCU, "TCU calcula alíquota de referência de 11,3% para novo tributo sobre consumo", 28/10/2026. <a href="https://portal.tcu.gov.br/imprensa/noticias/tcu-calcula-aliquota-de-referencia-de-113-para-novo-tributo-sobre-consumo" target="_blank" rel="noopener">portal.tcu.gov.br</a> · <a href="https://sites.tcu.gov.br/reforma-tributaria/visao-cbs-2027.html" target="_blank" rel="noopener">painel do cálculo</a></li>
+      <li>Senado Notícias, "Reforma tributária: TCU calcula alíquota da CBS em 11,3% para 2027", 28/10/2026. <a href="https://www12.senado.leg.br/noticias/materias/2026/10/28/reforma-tributaria-tcu-calcula-aliquota-da-cbs-em-11-3-para-2027" target="_blank" rel="noopener">senado.leg.br</a></li>
+      <li>Emenda Constitucional nº 132, de 20/12/2023 (transição de ICMS/ISS para IBS entre 2029 e 2032). <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" target="_blank" rel="noopener">Planalto</a></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Simulação informativa.</b> Não substitui a análise de um contador ou advogado para o seu caso. Os valores dependem de regulamentos e de alíquotas que ainda serão definidos.</p>
+    <p>Nenhum dado digitado aqui é enviado ou guardado: a conta é feita no seu próprio aparelho.</p>
+    <p>© Regência Imóveis · São Francisco do Sul/SC · <a href="https://www.regenciaimoveis.com.br" target="_blank" rel="noopener">regenciaimoveis.com.br</a></p>
+  </div>
+</footer>
+
+<a class="btn btn-zap zap-flutuante js-zap" href="https://wa.me/554734441452" target="_blank" rel="noopener" aria-label="Falar com a Regência no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script src="calculo.js"></script>
+<script>
+(function(){
+  var ZAP = '554734441452';
+  var $ = function(id){ return document.getElementById(id); };
+  var cenario = 28;
+
+  // máscara de moeda: digita só números, mostra R$ 1.234,56
+  function lerMoeda(el){ var d = el.value.replace(/\D/g,''); return d ? parseInt(d,10)/100 : 0; }
+  function mascarar(el){
+    var v = lerMoeda(el);
+    el.value = v ? Calc.brl(v) : '';
+  }
+  ['vRes','vCom'].forEach(function(id){
+    $(id).addEventListener('input', function(){ mascarar(this); atualizar(); });
+  });
+  ['qRes','qCom'].forEach(function(id){
+    $(id).addEventListener('input', atualizar);
+  });
+  document.querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      cenario = parseFloat(b.dataset.aliq);
+      atualizar();
+    });
+  });
+
+  function inteiro(el){ var n = parseInt(el.value,10); return isNaN(n) || n < 0 ? 0 : n; }
+  function pct(x){ return (x*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) + '%'; }
+
+  function atualizar(){
+    var r = Calc.simular({
+      qRes: inteiro($('qRes')), vRes: lerMoeda($('vRes')),
+      qCom: inteiro($('qCom')), vCom: lerMoeda($('vCom')),
+      aliqCheia: cenario/100
+    });
+
+    $('totalAnual').innerHTML = 'Receita de aluguel por ano: <b>' + Calc.brl(r.receitaAnual) + '</b> · <b>' + r.imoveis + '</b> ' + (r.imoveis === 1 ? 'imóvel' : 'imóveis');
+
+    var st = $('status');
+    st.className = 'status ' + r.situacao.tipo;
+    st.querySelector('.ico').textContent = r.situacao.tipo === 'livre' ? '✓' : (r.situacao.tipo === 'paga' ? '!' : '?');
+    $('stTit').textContent = r.situacao.titulo;
+    $('stTxt').textContent = r.situacao.texto;
+    $('resSub').textContent = r.imoveis ? 'Cenário com alíquota cheia de ' + String(cenario).replace('.',',') + '% em 2033.' : 'Preencha os dados ao lado. O resultado aparece na hora.';
+
+    var a2027 = r.anos[1], a2033 = r.anos[7];
+    $('nHoje').textContent = Calc.brl(0);
+    $('n2027').textContent = Calc.brl(a2027.anual);
+    $('d2027').textContent = 'por ano · ' + Calc.brl(a2027.anual/12) + '/mês';
+    $('n2033').textContent = Calc.brl(a2033.anual);
+    $('d2033').textContent = 'por ano · ' + Calc.brl(a2033.anual/12) + '/mês';
+
+    var max = Math.max.apply(null, r.anos.map(function(a){ return a.anual; })) || 1;
+    $('tabela').innerHTML = r.anos.map(function(a){
+      var efReceita = r.receitaAnual ? a.anual / r.receitaAnual : 0;
+      return '<tr><td><b>' + a.ano + '</b>' + (a.obs ? '<span class="ano-obs">' + a.obs + '</span>' : '') + '</td>' +
+        '<td class="r col-pct">' + pct(efReceita) + '</td>' +
+        '<td class="col-barra"><div class="barra"><span style="width:' + (a.anual/max*100).toFixed(1) + '%"></span></div></td>' +
+        '<td class="r">' + Calc.brl(a.anual) + '</td>' +
+        '<td class="r">' + Calc.brl(a.anual/12) + '</td></tr>';
+    }).join('');
+
+    var m = [];
+    m.push('Receita anual: (' + Calc.brl(r.vRes) + ' + ' + Calc.brl(r.vCom) + ') × 12 = <b>' + Calc.brl(r.receitaAnual) + '</b>, com ' + r.imoveis + ' imóveis.');
+    m.push('Enquadramento: precisa ter receita acima de ' + Calc.brl(Calc.LIMITE) + ' <b>e</b> mais de 3 imóveis. ' + (r.contribuinte ? 'Os dois limites foram passados.' : r.duvida ? 'Até 3 imóveis, mas receita acima de R$ 288.000,00: caso duvidoso, a conta abaixo mostra o pior cenário.' : 'Pelo menos um limite não foi passado, então não há IBS/CBS.'));
+    if (r.contribuinte || r.duvida){
+      m.push('Base mensal: residencial ' + Calc.brl(r.vRes) + ' − (R$ 600,00 × ' + r.qRes + ') = ' + Calc.brl(r.baseRes) + '; comercial ' + Calc.brl(r.vCom) + ' (sem redutor). Base anual = <b>' + Calc.brl(r.baseAnual) + '</b>.');
+      m.push('Alíquota do aluguel = 30% da alíquota cheia (desconto de 70%). Em 2033: ' + pct(r.aliqCheia) + ' × 30% = <b>' + pct(r.anos[7].aliqLocacao) + '</b>.');
+      m.push('2027: CBS ' + pct(Calc.CBS_2027 - 0.001) + ' + IBS 0,10% = ' + pct(r.anos[1].aliqCheiaAno) + ' × 30% = ' + pct(r.anos[1].aliqLocacao) + ' → ' + Calc.brl(r.baseAnual) + ' × ' + pct(r.anos[1].aliqLocacao) + ' = <b>' + Calc.brl(r.anos[1].anual) + '</b>.');
+      m.push('2033: ' + Calc.brl(r.baseAnual) + ' × ' + pct(r.anos[7].aliqLocacao) + ' = <b>' + Calc.brl(r.anos[7].anual) + '</b> por ano.');
+    }
+    $('memoria').innerHTML = m.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+
+    // mensagem pronta para o WhatsApp
+    var txt = 'Olá! Fiz a simulação da reforma tributária no site da Regência.';
+    if (r.imoveis){
+      txt += '\nImóveis alugados: ' + r.imoveis + ' (' + r.qRes + ' residenciais, ' + r.qCom + ' comerciais)' +
+             '\nReceita anual: ' + Calc.brl(r.receitaAnual) +
+             '\nResultado: ' + r.situacao.titulo +
+             (r.contribuinte || r.duvida ? '\nEstimativa em 2033 (cenário ' + String(cenario).replace('.',',') + '%): ' + Calc.brl(a2033.anual) + ' por ano' : '') +
+             '\nGostaria de conversar sobre o meu caso.';
+    } else {
+      txt += ' Gostaria de tirar dúvidas sobre o meu caso.';
+    }
+    $('zapResultado').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(txt);
+  }
+  atualizar();
+})();
+</script>
+</body>
+</html>
