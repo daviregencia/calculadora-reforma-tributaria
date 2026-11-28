@@ -124,7 +124,15 @@
     td.col-barra,th.col-barra,.col-pct{display:none}
     .linha2{grid-template-columns:90px 1fr}
   }
+  /* Dentro do site da Regência (página da Kenlo, num iframe): o site já tem cabeçalho e WhatsApp flutuante */
+  html.embutido .topo, html.embutido .zap-flutuante, html.embutido .so-fora{display:none !important}
+  html.embutido, html.embutido body{overflow:hidden}
 </style>
+<script>
+  // embutido = aberto dentro de outra página (iframe) ou com ?embed=1
+  try { if (window.self !== window.top || /[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embutido'); }
+  catch (e) { document.documentElement.classList.add('embutido'); }
+</script>
 </head>
 <body>
 
@@ -316,7 +324,7 @@
   <div class="wrap">
     <p><b>Simulação informativa.</b> Não substitui a análise de um contador ou advogado para o seu caso. Os valores dependem de regulamentos e de alíquotas que ainda serão definidos.</p>
     <p>Nenhum dado digitado aqui é enviado ou guardado: a conta é feita no seu próprio aparelho.</p>
-    <p>© Regência Imóveis · São Francisco do Sul/SC · <a href="https://www.regenciaimoveis.com.br" target="_blank" rel="noopener">regenciaimoveis.com.br</a></p>
+    <p class="so-fora">© Regência Imóveis · São Francisco do Sul/SC · <a href="https://www.regenciaimoveis.com.br" target="_blank" rel="noopener">regenciaimoveis.com.br</a></p>
   </div>
 </footer>
 
@@ -413,6 +421,25 @@
     $('zapResultado').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(txt);
   }
   atualizar();
+})();
+</script>
+<script>
+// Embutida no site da Regência: avisa a página de fora da altura, para o iframe crescer junto (o script que escuta
+// fica na Kenlo, em Kenlo Sites > Configurações > Google e Scripts, e só mexe no iframe #calc-rt).
+(function(){
+  if (!document.documentElement.classList.contains('embutido') || window.parent === window) return;
+  var ultima = 0;
+  function avisar(){
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if (Math.abs(h - ultima) < 2) return;
+    ultima = h;
+    window.parent.postMessage({ calcRT: true, altura: h }, '*');
+  }
+  if (window.ResizeObserver) new ResizeObserver(avisar).observe(document.body);
+  window.addEventListener('load', avisar);
+  window.addEventListener('resize', avisar);
+  setInterval(avisar, 1500);
+  avisar();
 })();
 </script>
 </body>
